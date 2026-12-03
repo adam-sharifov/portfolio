@@ -11,11 +11,16 @@
     --text: #f1ece4;
     --accent: #e5d3b3;
     --muted: #aaa198;
+    --font-body: "Inter", sans-serif;
+    --font-heading:"Space Grotesk", sans-serif;
 }
 body {
     background-color: var(--bg);
     color: var(--text);
-    font-family: Arial, sans-serif;
+    font-family: var(--font-body);
+}
+h1, h2, h3, .logo {
+    font-family: var(--font-heading);
 }
 .navbar {
     display: flex;
@@ -64,6 +69,7 @@ body {
     font-size: 60px;
     margin-bottom: 10px;
     color: var(--accent);
+    letter-spacing: -1.5px;
 }
 .hero h2 {
     font-size: 35px;
