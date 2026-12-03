@@ -31,10 +31,35 @@ h1, h2, h3, .logo {
     border-bottom: 1px solid var(--border);
 }
 .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
     color: var(--accent);
     font-weight: bold;
     font-size: 15px;
+    letter-spacing: 2px;
     text-decoration: none;
+}
+.logo-mark {
+    width: 32px;
+    height: 32px;
+    transition: transform 0.3s ease;
+}
+.logo-mark rect,
+.logo-mark path {
+    fill: none;
+    stroke: var(--accent);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.logo-mark rect {
+    stroke-width: 1.5;
+}
+.logo-mark path {
+    stroke-width: 2.5;
+}
+.logo:hover .logo-mark {
+    transform: rotate(-8deg);
 }
 .nav-links {
     display: flex;
@@ -256,18 +281,8 @@ body.light-mode {
     --card: #ffffff;
     --border: #dddddd;
     --text: #1c1b19;
-    --accent:#5e4a2e;
-    --muted:#5f5a51;
-}
-body.light-mode {
-    background-color: #ffffff;
-    border: 1px solid #ddd;
-}
-body.light-mode {
-    background-color: var(--accent);
-}
-body.light-mode {
-    background-color: #ffffff;
+    --accent: #5e4a2e;
+    --muted: #5f5a51;
 }
 .welcome-box {
     margin-top: 30px;

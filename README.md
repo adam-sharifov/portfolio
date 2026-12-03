@@ -1,6 +1,6 @@
 # My Portfolio 
 
-My personla portfolio website. Here I show who I am, what I'm learning, and the projects I build.
+My personal portfolio website. Here I show who I am, what I'm learning, and the projects I build.
 
 ## Live demo
 
@@ -17,7 +17,7 @@ https://adam-sharifov.github.io/portfolio/
 - Light and dark mode (saved after reload)
 - Responsive design for mobile
 - Interactive project cards 
-- Contact rom with validation
+- Contact from with validation
 - "Remember me" Welcome message
 
 ## What I learned
