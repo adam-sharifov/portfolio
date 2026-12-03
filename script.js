@@ -63,7 +63,7 @@ contactForm.addEventListener("submit", function(event) {
         formMessage.style.color = "red";
     } else {
         // Показываем сообщение об успехе
-        formMessage.textContent = "Thanks," + name + "! Sending Will be availbale soon.";
+        formMessage.textContent = "Thanks, " + name + "! Sending Will be available soon.";
         formMessage.style.color = "green";
         //Очищаем форму
         contactForm.reset();
@@ -76,7 +76,7 @@ const welcomeMessage = document.querySelector("#welcome-message");
 // проверяем, есть ли сохранённое имя
 const savedName = localStorage.getItem("visitorName");
 if (savedName) {
-    welcomeMessage.textContent = "welcome back," + savedName + "!";
+    welcomeMessage.textContent = "welcome back, " + savedName + "!";
 }
 
 saveNameButton.addEventListener("click", function() {
@@ -91,7 +91,62 @@ const name = visitorNameInput.value.trim();
     
 
 });
-const projectCards = document.querySelectorAll(".project-card");
+// Данные проектов
+const projects = [
+    {
+    title: "Portfolio Website",
+    description:"Personal website built with HTML,CSS and JavaScript.",
+    status:"done"
+},
+{
+    title: "Landing Page",
+    description:"A modern landing page with responsive design.",
+    status:"soon"
+},
+{
+    title:"Weather App",
+    description:"A simple weather application with useful features.",
+    status:"soon"
+
+}
+];
+// Находим контайнер для карточек
+const projectStack = document.querySelector(".project-stack");
+// Создаем карточку для каждого проекта
+projects.forEach(function(project, index) {
+    const card = document.createElement("article");
+    card.classList.add("project-card");
+
+    const number = document.createElement("span");
+    number.classList.add("project-number");
+    number.textContent = "0" + (index + 1);
+
+    const title = document.createElement("h3");
+    title.textContent = project.title;
+
+    const description = document.createElement("p");
+    description.textContent = project.description;
+
+    const button = document.createElement("button");
+    button.classList.add("project-open-btn");
+    button.type = "button";
+
+    if (project.status === "soon") {
+        button.textContent = "Coming soon";
+        button.disabled = true;
+    } else {
+        button.textContent = "Open project";
+    }
+
+    card.appendChild(number);
+    card.appendChild(title);
+    card.appendChild(description);
+    card.appendChild(button);
+
+    projectStack.appendChild(card);
+});
+// Теперь карточки уже есть на странице
+const projectCards = document.querySelectorAll(".project-card"); 
 
 function arrangeCards(centerIndex) {
     projectCards.forEach(function(card, index) {
