@@ -4,9 +4,17 @@
     box-sizing: border-box;
     /* css reset */
 }
+:root {
+    --bg: #1c1b19;
+    --card: #252421;
+    --border: #39352f;
+    --text: #f1ece4;
+    --accent: #e5d3b3;
+    --muted: #aaa198;
+}
 body {
-    background-color: #1c1b19;
-    color: #f1ece4;
+    background-color: var(--bg);
+    color: var(--text);
     font-family: Arial, sans-serif;
 }
 .navbar {
@@ -14,11 +22,11 @@ body {
     justify-content: space-between;
     align-items: center;
     padding: 22px 50px;
-    background-color: #1c1b19;
-    border-bottom: 1px solid #39352f;
+    background-color: var(--bg);
+    border-bottom: 1px solid var(--border);
 }
 .logo {
-    color: #e5d3b3;
+    color: var(--accent);
     font-weight: bold;
     font-size: 15px;
     text-decoration: none;
@@ -28,13 +36,13 @@ body {
     gap: 25px;
 }
 .nav-links a {
-    color: #aaa198;
+    color: var(--muted);
     text-decoration: none;
     font-size: 15px;
     transition: 0.2s;
 }
 .nav-links a:hover {
-    color: #e5d3b3;
+    color: var(--accent);
 }
 .hero {
     min-height: 100vh;
@@ -48,22 +56,22 @@ body {
     max-width: 700px;
 }
 .hero-tag {
-    color: #aaa198;
+    color: var(--muted);
     letter-spacing: 3px;
     font-size: 14px;
 }
 .hero h1 {
     font-size: 60px;
     margin-bottom: 10px;
-    color: #e5d3b3;
+    color: var(--accent);
 }
 .hero h2 {
     font-size: 35px;
     margin-bottom: 20px;
-    color: #aaa198;
+    color: var(--muted);
 }
 .hero-description {
-    color: #ccc;
+    color:var(--muted);
     font-size: 18px;
     line-height: 1.7;
     max-width: 550px;
@@ -74,15 +82,15 @@ body {
     margin-top: 30px;
 }
 .btn-main {
-    background-color: #e5d3b3;
+    background-color: var(--accent);
     color: #1c1b19;
     padding: 13px 25px;
     border-radius: 8px;
     text-decoration: none;
 }
 .btn-secondary {
-    border: 1px solid #aaa198;
-    color: #e5d3b3;
+    border: 1px solid var(--muted);
+    color: var(--accent);
     padding: 13px 25px;
     border-radius: 8px;
     text-decoration: none;
@@ -91,7 +99,7 @@ body {
     background-color: #cbb89a;
 }
 .btn-secondary:hover {
-    background-color: #333;
+    background-color: var(--card);
 }
 .hero-buttons a {
     transition: 0.3s;
@@ -148,7 +156,7 @@ body {
 }
 .about > h2 {
     text-align: center;
-    color: #e5d3b3;
+    color: var(--accent);
     font-size: 40px;
     margin-bottom: 40px;
 }
@@ -161,8 +169,8 @@ body {
 }
 .about-text,
 .about-info {
-    background-color: #252421;
-    border: 1px solid #39352f;
+    background-color: var(--card);
+    border: 1px solid var(--border);
     border-radius: 12px;
     padding: 40px;
     flex: 1;
@@ -170,18 +178,18 @@ body {
 }
 .about-text h3,
 .about-info h3 {
-    color: #e5d3b3;
+    color: var(--accent);
     margin-bottom: 20px;
 }
 .about-text p {
-    color: #aaa198;
+    color: var(--muted);
     line-height: 1.8;
 }
 .about-info ul {
     padding-left: 20px;
 }
 .about-info li {
-    color: #aaa198;
+    color: var(--muted);
     margin-bottom: 15px;
 }
 /* CONTACT SECTION */
@@ -190,12 +198,12 @@ body {
     text-align: center;
 }
 .contact h2 {
-    color: #e5d3b3;
+    color: var(--accent);
     font-size: 35px;
     margin-bottom: 20px;
 }
 .contact-description {
-    color: #aaa198;
+    color: var(--muted);
     margin-bottom: 35px;
 }
 .contact-form {
@@ -207,24 +215,24 @@ body {
 }
 .contact-form input,
 .contact-form textarea {
-    background-color: #252421;
-    border: 1px solid #39352f;
+    background-color: var(--card);
+    border: 1px solid var(--border);
     border-radius: 8px;
     padding: 15px;
-    color: #f1ece4;
+    color: var(--text);
     font-size: 16px;
     outline: none;
 }
 .contact-form input:focus,
 .contact-form textarea:focus {
-    border-color: #aaa198;
+    border-color: var(--muted);
 }
 .contact-form textarea {
     min-height: 150px;
     resize: vertical;
 }
 .contact-form button {
-    background-color: #e5d3b3;
+    background-color: var(--accent);
     color: #1c1b19;
     border: none;
     padding: 15px;
@@ -238,20 +246,21 @@ body {
 }
 /* Light Mode */
 body.light-mode {
-    background: #f1ece4;
-    color: #1c1b19;
+    --bg: #f1ece4;
+    --card: #ffffff;
+    --border: #dddddd;
+    --text: #1c1b19;
+    --accent:#5e4a2e;
+    --muted:#5f5a51;
 }
-body.light-mode .navbar {
-    background-color: #f1ece4;
-}
-body.light-mode .projects-card {
+body.light-mode {
     background-color: #ffffff;
     border: 1px solid #ddd;
 }
-body.light-mode .about {
-    background-color: #e5d3b3;
+body.light-mode {
+    background-color: var(--accent);
 }
-body.light-mode .contact {
+body.light-mode {
     background-color: #ffffff;
 }
 .welcome-box {
@@ -266,7 +275,7 @@ body.light-mode .contact {
     border-radius: 8px;
     width: 200px;
     background: transparent;
-    border: 1px solid #e5d3b3;
+    border: 1px solid var(--accent);
     color: #ffffff;
     caret-color: #ffffff;
     outline: none;
@@ -283,9 +292,9 @@ body.light-mode .contact {
     cursor: pointer;
     border-radius: 8px;
     white-space: nowrap;
-    background: #e5d3b3;
+    background: var(--accent);
     color: #1c1b19;
-    border: 1px solid #e5d3b3;
+    border: 1px solid var(--accent);
     font-weight: 600;
 }
 .welcome-box button:hover {
@@ -307,9 +316,6 @@ body.light-mode .welcome-box input::placeholder {
     color: #7a766f;
     opacity: 1;
 }
-body.light-mode #welcome-box {
-    color: #2b2b2b
-}
 .theme-btn {
     background: transparent;
     border: none;
@@ -327,7 +333,6 @@ body.light-mode #welcome-box {
     line-height: 1;
     display: none;
     color: inherit;
-    background: transparent;
 }
 .projects {
     padding: 100px 20px;
@@ -337,18 +342,18 @@ body.light-mode #welcome-box {
     margin-bottom: 60px;
 }
 .section-label {
-    color: #e5d3b3;
+    color: var(--accent);
     font-size: 12px;
     letter-spacing: 3px;
     margin-bottom: 15px;
 }
 .projects-header h2 {
-    color: #f1ece4;
+    color: var(--text);
     font-size: 36px;
     margin-bottom: 15px;
 }
 .projects-header > p:last-child {
-    color: #f1ece4;
+    color: var(--text);
 }
 .project-card {
     position: absolute;
@@ -360,8 +365,9 @@ body.light-mode #welcome-box {
     box-sizing: border-box;
     padding: 25px;
     border-radius: 20px;
-    border: 1px solid #39352f;
-    background-color: #252421;
+    border: 1px solid var(--border);
+    background-color: var(--card);
+    color: #f1ece4;
     text-align: left;
     display: flex;
     flex-direction: column;
@@ -378,12 +384,12 @@ body.light-mode #welcome-box {
 }
 .project-card p {
     line-height: 1.7;
-    color: #f1ece4;
+    color:#f1ece4;
 }
 .project-open-btn {
     width: fit-content;
     padding: 12px 20px;
-    border: 1px solid #aaa198;
+    border: 1px solid var(--muted);
     border-radius: 8px;
     background: transparent;
     color: inherit;
@@ -423,20 +429,6 @@ body.light-mode #welcome-box {
     transform: translateX(10px) scale(0.9);
     z-index: 1;
     background-color: #5e5549;
-}
-/* Тексты в светлой теме*/
-body.light-mode .logo,
-body.light-mode .hero h1,
-body.light-mode .section-label,
-body.light-mode .projects-header h2,
-body.light-mode .about > h2,
-body.light-mode .contact h2,
-body.light-mode .btn-secondary {
-    color: #1c1b19;
-}
-body.light-mode .hero-description,
-body.light-mode .projects-header > p:last-shild {
-    color: #4a443d;
 }
 @media (max-width:700px){
     .menu-btn {display: block; }
