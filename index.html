@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <title>ADAM | Developer Portfolio</title>
+
+        <link rel="stylesheet" href="style.css">
+
+    </head>
+
+    <body>
+
+        <header class="navbar">
+            <a href="#" class="logo">ADAM</a>
+
+            <nav class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#projects">Projects</a>
+                <a href="#contact">Contact</a>
+
+            </nav>
+
+            <button class="menu-btn">☰</button>
+            <button class="theme-btn">☀️</button>
+
+        </header>
+
+        <section class="hero" id="home">
+            <!-- القسم الرئيسي بأول الموقع --> 
+
+            <div class="hero-content">
+                <!--بيجمع كل النصوص والأزرار-->
+
+                <p class="hero-tag">WEB DEVELOPER</p>
+
+                <h1>HI, I'm Adam.</h1>
+                <h2>I build websites.</h2>
+
+                <p class="hero-description">I'm learning web development and building modern websites using HTML, CSS and JavaScript.</p>
+
+                <div class="hero-buttons">
+
+                    <a href="#projects" class="btn-main">My Projects</a>
+                    <!--لما نضغط عليه ينقلنا على قسم المشاريع-->
+                    <a href="#contact" class="btn-secondary">Contact Me</a>
+
+                </div>
+
+                <!--Сохранение имени посетителя-->
+                <div class="welcome-box">
+                    <input type="text" id="visitor-name" placeholder="Enter your name">
+                    <button id="save-name">Remember me</button>
+                    <p id="welcome-message"></p>
+                </div>
+
+            </div>
+        </section>
+        
+        <section id="projects" class="projects">
+            <div class="projects-header">
+                <p class="section-label">MY WORK</p>
+                <h2>Selected Projects</h2>
+                <p>Some things I've been building.</p>
+            </div>
+            <div class="project-stack">
+
+                <article class="project-card">
+                    <span class="project-number">01</span>
+                    <h3>Portfolio Website</h3>
+                    <p>Personal website built with HTML, CSS and JavaScript.</p>
+                    <button class="project-open-btn" type="button">Open project</button>
+                </article>
+
+                <article class="project-card">
+                    <span class="project-number">02</span>
+                    <h3>Landing Page</h3>
+                    <p>A modern landing page with responsive design</p>
+                    <button class="project-open-btn" type="button" disabled>Coming soon</button>
+                </article>
+
+                <article class="project-card">
+                    <span class="project-number">03</span>
+                    <h3>Weather App</h3>
+                    <p>A simple Weather application with useful features.</p>
+                    <button class="project-open-btn" type="button" disabled>Coming soon</button>
+                </article>
+
+            </div>
+        </section>
+
+        <section class="about" id="about">
+            <h2>About Me</h2>
+            <div class="about-countainer">
+
+                <div class="about-text">
+                    <h3>A little about me</h3>
+                    <p>I'm a beginner web developer who enjoys 
+                        learning new things and creating websites.
+                        I'm currently improving my skills in HTML, CSS and JavaScript.</p>
+                </div>
+
+                <div class="about-info">
+                    <h3>What I'm learning</h3>
+                    <ul>
+                        <li>HTML - Website structure</li>
+                        <li>CSS - Website design</li>
+                        <li>JavaScript - Interactivity</li>
+                    </ul>
+                </div>
+            </div>
+
+        </section>
+
+        <!--Contact section-->
+
+        <section class="contact" id="contact">
+            <h2>Contact Me</h2>
+            <p class="contact-description">
+                Have a question or want to work together?
+                Feel free to contact me.
+            </p>
+            <form class="contact-form">
+                <!--Поле для имени-->
+                <input type="text" id="name" placeholder="Your Name">
+                <!--Поле для email-->
+                <input type="email" id="email" placeholder="Your Email">
+                <!--Поле для сообщения-->
+                <textarea id="message" placeholder="Your Message"></textarea>
+                <!--Кнопка отправки-->
+                <button type="submit">Send Message</button>
+                <!--сообщение пользователю-->
+                <p id="form-message"></p>
+            </form>
+
+        </section>
+
+        <script src="script.js"></script>
+        
+    </body>
+</html>
