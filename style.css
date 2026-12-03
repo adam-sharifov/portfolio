@@ -13,6 +13,9 @@
     --muted: #aaa198;
     --font-body: "Inter", sans-serif;
     --font-heading:"Space Grotesk", sans-serif;
+    --btn-bg: #e5d3b3;
+    --btn-text: #1c1b19;
+
 }
 body {
     background-color: var(--bg);
@@ -21,6 +24,9 @@ body {
 }
 h1, h2, h3, .logo {
     font-family: var(--font-heading);
+}
+button, input, textarea {
+    font-family: inherit;
 }
 .navbar {
     display: flex;
@@ -113,8 +119,8 @@ h1, h2, h3, .logo {
     margin-top: 30px;
 }
 .btn-main {
-    background-color: var(--accent);
-    color: #1c1b19;
+    background-color: var(--btn-bg);
+    color: var(--btn-text);
     padding: 13px 25px;
     border-radius: 8px;
     text-decoration: none;
@@ -128,6 +134,7 @@ h1, h2, h3, .logo {
 }
 .btn-main:hover {
     background-color: #cbb89a;
+    opacity: 0.85;
 }
 .btn-secondary:hover {
     background-color: var(--card);
@@ -263,14 +270,15 @@ h1, h2, h3, .logo {
     resize: vertical;
 }
 .contact-form button {
-    background-color: var(--accent);
-    color: #1c1b19;
+    background-color: var(--btn-bg);
+    color: var(--btn-text);
     border: none;
     padding: 15px;
     border-radius: 8px;
     cursor: pointer;
     font-size: 16px;
     transition: 0.3s;
+    opacity: 0.85;
 }
 .contact-form button:hover {
     background-color: #b8a17c;
@@ -283,6 +291,8 @@ body.light-mode {
     --text: #1c1b19;
     --accent: #5e4a2e;
     --muted: #5f5a51;
+    --btn-bg:#5e4a2e;
+    --btn-text:#ffffff;
 }
 .welcome-box {
     margin-top: 30px;
@@ -297,12 +307,12 @@ body.light-mode {
     width: 200px;
     background: transparent;
     border: 1px solid var(--accent);
-    color: #ffffff;
-    caret-color: #ffffff;
+    color: var(--text);
+    caret-color: var(--text);
     outline: none;
 }
 .welcome-box input::placeholder {
-    color: rgba(244, 239, 200, 0.5);
+    color: var(--muted);
 }
 .welcome-box input:focus {
     box-shadow: 0 0 0 2px rgba(230, 213, 138, 0.35);
@@ -313,9 +323,9 @@ body.light-mode {
     cursor: pointer;
     border-radius: 8px;
     white-space: nowrap;
-    background: var(--accent);
-    color: #1c1b19;
-    border: 1px solid var(--accent);
+    background: var(--btn-bg);
+    color:var(--btn-text);
+    border: 1px solid var(--btn-bg);
     font-weight: 600;
 }
 .welcome-box button:hover {

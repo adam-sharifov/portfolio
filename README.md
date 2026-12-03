@@ -17,7 +17,7 @@ https://adam-sharifov.github.io/portfolio/
 - Light and dark mode (saved after reload)
 - Responsive design for mobile
 - Interactive project cards 
-- Contact from with validation
+- Contact form with validation
 - "Remember me" Welcome message
 
 ## What I learned
