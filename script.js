@@ -94,82 +94,99 @@ const name = visitorNameInput.value.trim();
 // Данные проектов
 const projects = [
     {
-    title: "Portfolio Website",
-    description:"Personal website built with HTML,CSS and JavaScript.",
-    status:"done"
-},
-{
-    title: "Landing Page",
-    description:"A modern landing page with responsive design.",
-    status:"soon"
-},
-{
-    title:"Weather App",
-    description:"A simple weather application with useful features.",
-    status:"soon"
-
-}
-];
-// Находим контайнер для карточек
-const projectStack = document.querySelector(".project-stack");
-// Создаем карточку для каждого проекта
-projects.forEach(function(project, index) {
-    const card = document.createElement("article");
-    card.classList.add("project-card");
-
-    const number = document.createElement("span");
-    number.classList.add("project-number");
-    number.textContent = "0" + (index + 1);
-
-    const title = document.createElement("h3");
-    title.textContent = project.title;
-
-    const description = document.createElement("p");
-    description.textContent = project.description;
-
-    const button = document.createElement("button");
-    button.classList.add("project-open-btn");
-    button.type = "button";
-
-    if (project.status === "soon") {
-        button.textContent = "Coming soon";
-        button.disabled = true;
-    } else {
-        button.textContent = "Open project";
+        title: "Portfolio Website",
+        description:"My personal website with dark/light mode, animations and a contact form.",
+        category:"personal",
+        tags: ["HTML", "CSS", "JavaScript"],
+        github: "https://github.com/adam-sharifov/portfolio",
+        live:"https://adam-sharifov.github.io/portfolio/"
+    },
+    {
+        title:"Array Tasks",
+        description: "College lab: working with one- and two-dimensional arrays.",
+        category:"college",
+        tags:["HTML", "CSS", "JavaScript"],
+        github:"",
+        live: ""
+    },
+    {
+        title:"Landing Page",
+        description: "A modern landing page with responsive design.",
+        category:"personal",
+        tags: ["HTML", "CSS"],
+        github:"",
+        live:""
+    },
+    {
+        title:"Weather App",
+        description:"A weather app that shows the forecast for any city.",
+        category:"personal",
+        tags: ["JavaScprit", "API"],
+        github:"",
+        live:""
     }
+];
+// Контейнер для карточек 
+const projectGrid = document.querySelector(".project-grid")
 
-    card.appendChild(number);
-    card.appendChild(title);
-    card.appendChild(description);
-    card.appendChild(button);
+// Создает ссылку, которая открывается в новый кладке 
+function creatLink(url, text) {
+    const link = document.createElement("a");
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.textContent = text;
+    return link;
+}
 
-    projectStack.appendChild(card);
-});
-// Теперь карточки уже есть на странице
-const projectCards = document.querySelectorAll(".project-card"); 
+// Создает карточки для списка проектов
+function renderProjects(list) {
+    projectGrid.innerHTML = "";
 
-function arrangeCards(centerIndex) {
-    projectCards.forEach(function(card, index) {
-        card.classList.remove (
-            "position-left",
-            "position-center",
-            "position-right",
-        );
-        if (index === centerIndex) {
-            card.classList.add("position-center");
-        } else if (index === (centerIndex + 1) % projectCards.length) {
-            card.classList.add("position-right");
-        } else {
-            card.classList.add("position-left");
+    list.forEach(function(project) {
+        const card = document.createElement("article");
+        card.classList.add("project-card");
+
+        const category = document.createElement("span");
+        category.classList.add("project-category");
+        category.textContent = project.category;
+
+        const title = document.createElement("h3");
+        title.textContent = project.title;
+
+        const description = document.createElement("p");
+        description.textContent = project.description;
+
+        const tags = document.createElement("ul");
+        tags.classList.add("project-tags");
+        project.tags.forEach(function(tag) {
+            const item = document.createElement("li");
+            item.textContent = tag;
+            tags.appendChild(item);
+        });
+
+        const links = document.createElement("div");
+        links.classList.add("project-links");
+        if (project.github) {
+            links.appendChild(creatLink(project.github, "Code"));
         }
+        if (project.live) {
+            links.appendChild(creatLink(project.live, "Live demo →"));
+        }
+        if (!project.github && !project.live) {
+            links.textContent = "Coming soon";
+        }
+        card.appendChild(category);
+        card.appendChild(title);
+        card.appendChild(description);
+        card.appendChild(tags);
+        card.appendChild(links);
+
+        projectGrid.appendChild(card);
     });
 }
-projectCards.forEach(function(card, index) {
-    card.addEventListener("click", function() {
-        arrangeCards(index);
-    });
-});
-arrangeCards(0);
+//Показываем все проекты при загрузке
+renderProjects(projects);
 
 // появление блоков при прокрутке
 const revealElements = document.querySelectorAll(".reveal");
@@ -203,7 +220,7 @@ const navObserver = new IntersectionObserver(function(entries) {
 }, { rootMargin: "-50% 0px -50% 0px"});
 
 sections.forEach(function (section) {
-    navObserver.observer(section);
+    navObserver.observe(section);
 });
 // Текущий год в футере
 document.querySelector("#year").textContent = new Date().getFullYear();
