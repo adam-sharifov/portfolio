@@ -76,7 +76,7 @@ const welcomeMessage = document.querySelector("#welcome-message");
 // проверяем, есть ли сохранённое имя
 const savedName = localStorage.getItem("visitorName");
 if (savedName) {
-    welcomeMessage.textContent = "welcome back, " + savedName + "!";
+    welcomeMessage.textContent = "Welcome back, " + savedName + "!";
 }
 
 saveNameButton.addEventListener("click", function() {
@@ -171,4 +171,39 @@ projectCards.forEach(function(card, index) {
 });
 arrangeCards(0);
 
+// появление блоков при прокрутке
+const revealElements = document.querySelectorAll(".reveal");
 
+const observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);      
+        }
+    });
+}, {threshold: 0.15});
+revealElements.forEach(function (element) {
+    observer.observe(element);
+});
+// Подсветка активной ссылки в меню
+const sections = document.querySelectorAll("section[id]");
+const navItems = document.querySelectorAll(".nav-links a");
+
+const navObserver = new IntersectionObserver(function(entries) {
+    entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+            navItems.forEach(function (link) {
+                link.classList.remove("active");
+                if (link.getAttribute("href") === "#" + entry.target.id) {
+                    link.classList.add("active");
+                }
+            });
+        }
+    });
+}, { rootMargin: "-50% 0px -50% 0px"});
+
+sections.forEach(function (section) {
+    navObserver.observer(section);
+});
+// Текущий год в футере
+document.querySelector("#year").textContent = new Date().getFullYear();
