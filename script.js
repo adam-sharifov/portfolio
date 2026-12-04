@@ -121,7 +121,7 @@ const projects = [
         title:"Weather App",
         description:"A weather app that shows the forecast for any city.",
         category:"personal",
-        tags: ["JavaScprit", "API"],
+        tags: ["JavaScript", "API"],
         github:"",
         live:""
     }
