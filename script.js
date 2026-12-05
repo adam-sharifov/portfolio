@@ -142,6 +142,11 @@ function creatLink(url, text) {
 // Создает карточки для списка проектов
 function renderProjects(list) {
     projectGrid.innerHTML = "";
+    // Если проектов нет  - показывем сообщение
+    if (list.length === 0) {
+        projectGrid.innerHTML = '<P class="empty-message">NO projects yet</p>';
+        return;
+    }
 
     list.forEach(function(project) {
         const card = document.createElement("article");
@@ -187,18 +192,6 @@ function renderProjects(list) {
 }
 //Показываем все проекты при загрузке
 renderProjects(projects);
-function renderProjects(list) {
-    projectGrid.innerHTML = "";
-
-    // Если проектов нет - показываем сообщение
-    if (list,length === 0) {
-        projectGrid.innerHTML = '<p class="empty-message">No projects yet</p>';
-        return;
-    }
-    list.forEach(function (project) {
-        
-    })
-}
 //Фильтр проектов
 const filterButtons = document.querySelectorAll(".filter-btn");
 
