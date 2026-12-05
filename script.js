@@ -110,6 +110,14 @@ const projects = [
         live: "https://adam-sharifov.github.io/arrays-lab/"
     },
     {
+        title: "Loops Lab",
+        description: "College practical work №5: loops and conditions in JavaScript.",
+        category: "college",
+        tags: ["HTML", "CSS", "JavaScript"],
+        github: "https://github.com/adam-sharifov/loops-lab",
+        live: "https://adam-sharifov.github.io/loops-lab/"
+    },
+    {
         title:"Landing Page",
         description: "A modern landing page with responsive design.",
         category:"personal",
