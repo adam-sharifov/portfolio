@@ -106,8 +106,8 @@ const projects = [
         description: "College lab: working with one- and two-dimensional arrays.",
         category:"college",
         tags:["HTML", "CSS", "JavaScript"],
-        github:"",
-        live: ""
+        github:"https://github.com/adam-sharifov/arrays-lab",
+        live: "https://adam-sharifov.github.io/arrays-lab/"
     },
     {
         title:"Landing Page",
