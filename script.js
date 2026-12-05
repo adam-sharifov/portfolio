@@ -187,6 +187,43 @@ function renderProjects(list) {
 }
 //Показываем все проекты при загрузке
 renderProjects(projects);
+function renderProjects(list) {
+    projectGrid.innerHTML = "";
+
+    // Если проектов нет - показываем сообщение
+    if (list,length === 0) {
+        projectGrid.innerHTML = '<p class="empty-message">No projects yet</p>';
+        return;
+    }
+    list.forEach(function (project) {
+        
+    })
+}
+//Фильтр проектов
+const filterButtons = document.querySelectorAll(".filter-btn");
+
+filterButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+        // Убираем подсветку со всех кнопок и подсвечиваем нажатую
+        filterButtons.forEach(function (btn) {
+            btn.classList.remove("active");
+        });
+        button.classList.add("active");
+
+        //Узнаемб какой фильтервыбран
+        const filter = button.dataset.filter;
+
+        // Показываем нужнуые проекты
+        if (filter === "all") {
+            renderProjects(projects);
+        } else {
+            const filtered = projects.filter(function(project) {
+                return project.category === filter;
+            });
+            renderProjects(filtered);
+        }
+    });
+});
 
 // появление блоков при прокрутке
 const revealElements = document.querySelectorAll(".reveal");

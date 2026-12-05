@@ -410,6 +410,32 @@ body.light-mode {
         transition: none;
     }
 }
+.project-filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 40px;
+}
+.filter-btn {
+    padding: 8px 20px;
+    font-size: 14px;
+    color: var(--muted);
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.2 ease;
+}
+.filter-btn:hover {
+    color: var(--accent);
+    border-color: var(--btn-bg);
+}
+.filter-btn.active {
+    background-color: var(--btn-bg);
+    color: var(--btn-text);
+    border-color: var(--btn-bg);
+}
 /* ==== Projects grid ====*/
 .project-grid {
     display: grid;
@@ -417,6 +443,12 @@ body.light-mode {
     gap: 24px;
     max-width: 1100px;
     margin: 0 auto;
+}
+.empty-message {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: var(--muted);
+    padding: 40px 0;
 }
 .project-card {
     display: flex;
